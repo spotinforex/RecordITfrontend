@@ -1,0 +1,5 @@
+{
+  "name": "FFP MERL Complaint Dashboard",
+  "description": "A CRM dashboard to view and manage complaints, receive real-time notifications, and export data.",
+  "requestFramePermissions": []
+}
