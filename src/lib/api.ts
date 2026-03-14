@@ -9,7 +9,7 @@ const TOKEN = import.meta.env.VITE_API_TOKEN || '';
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
-  timeout: 15000,
+  timeout: 100000,
 });
 
 apiClient.interceptors.request.use((config) => {

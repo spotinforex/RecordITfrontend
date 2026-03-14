@@ -175,9 +175,22 @@ export default function Dashboard() {
           timestamp: data.timestamp || new Date().toISOString(),
           read: false,
         }, ...prev].slice(0, 50));
-
-        triggerRefresh();
       }
+      if (data.event === 'complaint saved') {
+      
+          toast.info(`Complaint Saved For ${data.sender}`);
+
+          setNotifications(prev => [{
+            id: Date.now().toString(),
+            sender: data.sender,
+            message: data.message,
+            timestamp: data.timestamp || new Date().toISOString(),
+            read: false,
+          }, ...prev].slice(0, 50));
+          
+          triggerRefresh();
+          
+          }
 
       if (data.event === 'disconnected') setWsConnected(false);
       if (data.event === 'connected')    setWsConnected(true);
